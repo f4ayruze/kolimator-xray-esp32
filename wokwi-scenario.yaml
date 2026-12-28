@@ -1,0 +1,28 @@
+name: Uji Otomatis Kolimator X-Ray ESP32 (Tombol Tekan LED & Potensio)
+version: 1
+author: Prototipe Kolimator X-Ray ESP32
+
+steps:
+  - wait-serial: "SISTEM KOLIMATOR X-RAY OTOMATIS ESP32"
+  - delay: 500ms
+  # Uji tekan tombol fisik LED Kolimator di Wokwi (Pin 32 -> LED Pin 26 ON)
+  - set-control:
+      part-id: btnLed
+      control: pressed
+      value: 1
+  - delay: 120ms
+  - set-control:
+      part-id: btnLed
+      control: pressed
+      value: 0
+  - wait-serial: "LED:ON"
+  # Uji putar potensiometer Horizontal & Vertikal ke 50% (~45 derajat penutupan)
+  - set-control:
+      part-id: potH
+      control: position
+      value: 0.5
+  - set-control:
+      part-id: potV
+      control: position
+      value: 0.5
+  - delay: 400ms

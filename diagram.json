@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "author": "Prototipe Kolimator X-Ray ESP32",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoH1",
+      "top": -150,
+      "left": 250,
+      "rotate": 0,
+      "attrs": {
+        "hornColor": "white"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoH2",
+      "top": -40,
+      "left": 250,
+      "rotate": 0,
+      "attrs": {
+        "hornColor": "cyan"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoV1",
+      "top": 70,
+      "left": 250,
+      "rotate": 0,
+      "attrs": {
+        "hornColor": "white"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoV2",
+      "top": 180,
+      "left": 250,
+      "rotate": 0,
+      "attrs": {
+        "hornColor": "cyan"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potH",
+      "top": -90,
+      "left": -240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potV",
+      "top": 30,
+      "left": -240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnLed",
+      "top": 150,
+      "left": -230,
+      "attrs": {
+        "color": "yellow",
+        "bounce": "1"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rLed",
+      "top": 240,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledKolimator",
+      "top": 225,
+      "left": -230,
+      "attrs": {
+        "color": "white"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lblH1",
+      "top": -175,
+      "left": 250,
+      "attrs": {
+        "text": "#3 SERVO KIRI (Pin 18): Samping Kiri [Sesuai 0->90]"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lblH2",
+      "top": -65,
+      "left": 250,
+      "attrs": {
+        "text": "#2 SERVO KANAN (Pin 19): Samping Kanan Dekat Atas [Dibalik 90->0]"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lblV1",
+      "top": 45,
+      "left": 250,
+      "attrs": {
+        "text": "#1 SERVO ATAS (Pin 21): Depan LED Pas [Sesuai 0->90]"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lblV2",
+      "top": 155,
+      "left": 250,
+      "attrs": {
+        "text": "#4 SERVO BAWAH (Pin 22): Dekat Lubang Keluar [Dibalik 90->0]"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lblPotH",
+      "top": -118,
+      "left": -275,
+      "attrs": {
+        "text": "POT HORIZONTAL (Pin 34)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lblPotV",
+      "top": 2,
+      "left": -275,
+      "attrs": {
+        "text": "POT VERTIKAL (Pin 35)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lblBtn",
+      "top": 122,
+      "left": -280,
+      "attrs": {
+        "text": "TES TEKAN LED (Pin 32)"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lblLed",
+      "top": 272,
+      "left": -275,
+      "attrs": {
+        "text": "LED PUTIH / SENTER (Pin 26)"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "potH:VCC", "esp:3V3", "red", [ "v20", "h130", "v-75" ] ],
+    [ "potH:GND", "esp:GND.1", "black", [ "v30", "h115", "v135" ] ],
+    [ "potH:SIG", "esp:34", "orange", [ "v15", "h145", "v55" ] ],
+
+    [ "potV:VCC", "esp:3V3", "red", [ "v20", "h130", "v-195" ] ],
+    [ "potV:GND", "esp:GND.1", "black", [ "v30", "h115", "v15" ] ],
+    [ "potV:SIG", "esp:35", "purple", [ "v15", "h155", "v-55" ] ],
+
+    [ "btnLed:1.r", "esp:32", "gold", [ "h65", "v-75" ] ],
+    [ "btnLed:2.r", "esp:GND.1", "black", [ "h45", "v-30" ] ],
+
+    [ "esp:26", "rLed:2", "yellow", [ "h-45", "v130" ] ],
+    [ "rLed:1", "ledKolimator:A", "yellow", [ "h-25", "v20" ] ],
+    [ "ledKolimator:C", "esp:GND.1", "black", [ "v30", "h135", "v-140" ] ],
+
+    [ "servoH1:PWM", "esp:18", "blue", [ "h-75", "v235" ] ],
+    [ "servoH2:PWM", "esp:19", "cyan", [ "h-85", "v115" ] ],
+    [ "servoV1:PWM", "esp:21", "green", [ "h-95", "v-15" ] ],
+    [ "servoV2:PWM", "esp:22", "limegreen", [ "h-105", "v-155" ] ],
+
+    [ "servoH1:V+", "esp:5V", "red", [ "h-35", "v310", "h-195" ] ],
+    [ "servoH2:V+", "esp:5V", "red", [ "h-35", "v200", "h-195" ] ],
+    [ "servoV1:V+", "esp:5V", "red", [ "h-35", "v90", "h-195" ] ],
+    [ "servoV2:V+", "esp:5V", "red", [ "h-35", "v-20", "h-195" ] ],
+
+    [ "servoH1:GND", "esp:GND.2", "black", [ "h-50", "v190" ] ],
+    [ "servoH2:GND", "esp:GND.2", "black", [ "h-50", "v80" ] ],
+    [ "servoV1:GND", "esp:GND.2", "black", [ "h-50", "v-30" ] ],
+    [ "servoV2:GND", "esp:GND.2", "black", [ "h-50", "v-140" ] ]
+  ],
+  "dependencies": {}
+}

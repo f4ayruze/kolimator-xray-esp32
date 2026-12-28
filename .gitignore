@@ -1,0 +1,6 @@
+.pio/
+node_modules/
+PUBLIC_URL.txt
+draft_ai/assets/real/
+draft_ai/
+kolimator-web-24jam.zip
